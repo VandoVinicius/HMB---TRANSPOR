@@ -1,0 +1,351 @@
+/* HMB Track — Mobile (padrão) + Desktop (body.is-desktop) */
+
+body.is-mobile .sidebar { display: none !important; }
+body.is-mobile .desktop-only { display: none !important; }
+
+body.is-desktop .mobile-only { display: none !important; }
+body.is-desktop .desktop-only { display: flex !important; }
+body.is-desktop .admin-toolbar.desktop-only { display: flex !important; }
+body.is-desktop .bottom-nav { display: none !important; }
+body.is-desktop .modal-handle { display: none; }
+
+/* ── Desktop shell ── */
+body.is-desktop {
+  background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
+}
+body.is-desktop .screen.active {
+  width: 100%;
+  max-width: none;
+  box-shadow: none;
+  height: 100dvh;
+}
+body.is-desktop #screen-home,
+body.is-desktop #screen-login,
+body.is-desktop #screen-splash {
+  align-items: stretch;
+  justify-content: center;
+}
+
+body.is-desktop .app-shell {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: var(--gray-100);
+  box-shadow: var(--shadow-lg);
+}
+
+body.is-desktop .sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--blue-900), var(--blue-700));
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  color: #fff;
+}
+body.is-desktop .sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 28px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  margin-bottom: 20px;
+}
+body.is-desktop .sidebar-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+body.is-desktop .sidebar-brand span {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+body.is-desktop .side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+body.is-desktop .side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255,255,255,.75);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: background .15s, color .15s;
+}
+body.is-desktop .side-link:hover {
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+body.is-desktop .side-link.on {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  box-shadow: inset 3px 0 0 #fff;
+}
+body.is-desktop .side-link .si { font-size: 20px; }
+body.is-desktop .sidebar-footer {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-size: 11px;
+  color: rgba(255,255,255,.45);
+  text-align: center;
+}
+
+body.is-desktop .app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+body.is-desktop .topbar {
+  border-radius: 0;
+  padding: 18px 28px;
+}
+body.is-desktop .scroll-content {
+  padding: 24px 28px 32px;
+}
+body.is-desktop .scroll-content::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+}
+body.is-desktop .scroll-content::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: 4px;
+}
+
+/* Home — desktop split */
+body.is-desktop #screen-home {
+  flex-direction: row;
+  padding: 0;
+}
+body.is-desktop .home-split {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 100%;
+  align-items: stretch;
+}
+body.is-desktop .home-brand-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  text-align: center;
+}
+body.is-desktop .home-action-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background: rgba(0,0,0,.15);
+}
+body.is-desktop .home-cards {
+  max-width: 420px;
+  width: 100%;
+}
+
+/* Login — desktop split */
+body.is-desktop #screen-login {
+  justify-content: center;
+  align-items: center;
+}
+body.is-desktop .login-split {
+  display: flex;
+  width: 100%;
+  max-width: 960px;
+  min-height: 520px;
+  margin: 40px auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0,0,0,.35);
+}
+body.is-desktop .login-brand-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: rgba(0,0,0,.2);
+}
+body.is-desktop .login-form-panel {
+  flex: 1;
+  background: var(--white);
+  padding: 40px 36px;
+  overflow-y: auto;
+}
+body.is-desktop .login-wrap {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+body.is-desktop .login-back { color: var(--gray-600); }
+body.is-desktop .login-back:hover { color: var(--black); }
+body.is-desktop .login-header h2 { color: var(--black); }
+body.is-desktop .login-header p { color: var(--gray-500); }
+body.is-desktop .login-role-chip {
+  background: var(--blue-100);
+  color: var(--blue-700);
+  border-color: var(--blue-100);
+}
+body.is-desktop .login-card {
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+
+/* Driver — desktop grid */
+body.is-desktop .driver-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+body.is-desktop .driver-col-main .action-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+body.is-desktop .driver-hero {
+  grid-column: 1 / -1;
+}
+
+/* Admin — desktop dashboard */
+body.is-desktop .admin-dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+body.is-desktop .admin-dashboard .stat-grid {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, 1fr);
+}
+body.is-desktop .admin-dashboard .chart-card { margin: 0; }
+body.is-desktop .admin-dashboard .map-container {
+  height: 280px;
+  margin: 0;
+}
+body.is-desktop .admin-toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+body.is-desktop .admin-toolbar .tab-bar {
+  flex: 1;
+  max-width: 520px;
+  margin: 0;
+}
+body.is-desktop .admin-toolbar .action-btn {
+  width: auto;
+  min-width: 200px;
+  margin: 0;
+}
+body.is-desktop .admin-list-panel {
+  grid-column: 1 / -1;
+}
+body.is-desktop .admin-list-panel .driver-row,
+body.is-desktop .admin-list-panel .delivery-card {
+  transition: transform .12s, box-shadow .12s;
+}
+body.is-desktop .admin-list-panel .driver-row:hover,
+body.is-desktop .admin-list-panel .delivery-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Mobile: coluna única */
+body.is-mobile .driver-layout {
+  display: block;
+}
+body.is-mobile .admin-dashboard {
+  display: block;
+}
+body.is-mobile .admin-dashboard .stat-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Modals — desktop centered */
+body.is-desktop .overlay {
+  align-items: center;
+}
+body.is-desktop .modal-sheet {
+  border-radius: 20px;
+  max-width: 520px;
+  max-height: 85vh;
+  animation: modal-pop .25s ease;
+}
+@keyframes modal-pop {
+  from { transform: scale(.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+body.is-desktop .toast {
+  bottom: 32px;
+  left: auto;
+  right: 32px;
+  transform: translateY(20px);
+}
+body.is-desktop .toast.show {
+  transform: translateY(0);
+}
+
+/* Stat cards desktop */
+body.is-desktop .stat-card .s-val { font-size: 32px; }
+body.is-desktop .chart-wrap { height: 240px; }
+
+/* Mobile wrappers hidden on desktop */
+body.is-desktop .home-mobile-only,
+body.is-desktop .login-mobile-only { display: none !important; }
+
+/* Home: mobile stack vs desktop split */
+.home-split { display: none; }
+body.is-desktop .home-split { display: flex; }
+body.is-desktop .home-mobile-stack { display: none !important; }
+
+/* Login: mobile = só formulário; desktop = duas colunas */
+body.is-mobile .login-split {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.is-mobile .login-brand-panel { display: none !important; }
+body.is-mobile .login-form-panel {
+  flex: 1;
+  background: transparent;
+  padding: 0;
+}
+body.is-mobile .login-wrap {
+  padding: 48px 24px 32px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+body.is-desktop .login-split {
+  display: flex;
+}
